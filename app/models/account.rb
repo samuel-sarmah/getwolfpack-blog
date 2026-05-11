@@ -1,4 +1,6 @@
 class Account < ApplicationRecord
+  before_validation :normalize_subdomain
+
   validates :name, :subdomain, presence: true
   validates :subdomain,
             format: { with: /\A[a-z][a-z0-9\-]+[a-z0-9]\Z/ },
@@ -11,4 +13,16 @@ class Account < ApplicationRecord
   has_one :owner, through: :owner_membership, source: :user, class_name: "User"
 
   accepts_nested_attributes_for :owner
+
+  private
+
+  def normalize_subdomain
+    return if subdomain.blank?
+
+    normalized = subdomain.to_s.downcase.strip
+    normalized = normalized.split(":").first
+    normalized = normalized.split(".").first
+
+    self.subdomain = normalized
+  end
 end
