@@ -1,0 +1,49 @@
+.container
+  %h1 Dashboard
+  %hr
+
+  - if @account.nil?
+    .alert.alert-info
+      No account has been created yet.
+      = link_to " Create one now.", new_account_path
+  - else
+
+    .row
+      .col-md-6
+        .card.mb-4
+          .card-header Account
+          .card-body
+            %p
+              %strong Name:
+              = @account.name
+            %p
+              %strong Subdomain:
+              = @account.subdomain
+
+      .col-md-6
+        .card.mb-4
+          .card-header Team Stats
+          .card-body
+            %p
+              %strong Total members:
+              = @memberships.count
+            - @membership_counts.each do |role, count|
+              %p
+                %strong= "#{role.capitalize}:"
+                = count
+
+    .card
+      .card-header Team Members
+      .card-body
+        %table.table
+          %thead
+            %tr
+              %th Name
+              %th Email
+              %th Role
+          %tbody
+            - @memberships.each do |membership|
+              %tr
+                %td= "#{membership.user.first_name} #{membership.user.last_name}"
+                %td= membership.user.email
+                %td= membership.role.capitalize
