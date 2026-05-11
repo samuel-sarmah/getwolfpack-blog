@@ -31,6 +31,13 @@ class AccountTest < ActiveSupport::TestCase
     assert @account.valid?
   end
 
+  test "normalizes host-like subdomain values" do
+    @account.subdomain = "EduSphere.lvh.me:3000"
+
+    assert @account.valid?
+    assert_equal "edusphere", @account.subdomain
+  end
+
   test "checks for subdomain uniqueness" do
     @account.save!
     another = FactoryBot.build(:account)
