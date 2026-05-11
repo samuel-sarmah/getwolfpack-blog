@@ -2,6 +2,6 @@ FactoryBot.define do
   factory :membership do
     account { nil }
     user { nil }
-    role { "MyString" }
+    role { "#{SYSTEM_ROLES.first}" }
   end
 end
