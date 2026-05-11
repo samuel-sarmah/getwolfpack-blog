@@ -6,4 +6,7 @@ class Account < ApplicationRecord
 
   has_many :memberships, dependent: :destroy
   has_many :users, through: :memberships
+
+  has_one :owner_membership, -> { where(role: "owner") }, class_name: "membership"
+  has_one :owner, through: :owner_membership, source: :user, class_name: "User"
 end
