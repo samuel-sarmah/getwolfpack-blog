@@ -1,9 +1,19 @@
 Rails.application.routes.draw do
-  devise_for :users
-  root "welcome#index"
   resource :account, only: [ :new, :create ]
 
-  resource :dashboard, only: [ :show ]
+  class SubdomainRequired
+    def self.matches?(request)
+      request.subdomain.present? && request.subdomain != "www"
+    end
+  end
+
+  devise_for :users
+
+  constraints SubdomainRequired do
+    root to: "dashboards#show", as: "subdomain_root"
+  end
+
+  root "welcome#index"
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
